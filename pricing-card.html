@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=300, initial-scale=1.0">
+  <title>Pricing Card</title>
+  <style>
+    .pricing {
+      width: 300px;
+      margin: 40px auto;
+      background-color: #fff;
+      box-shadow: 0 0 10px #ccc;
+      padding: 20px 18px 18px 18px;
+      text-align: left;
+      border-radius: 10px;
+    }
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 18px;
+      color: green;
+      margin-bottom: 12px;
+    }
+    .features {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 16px;
+    }
+    .features li {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .features li:last-child {
+      border-bottom: none;
+    }
+    .btn {
+      background: blue;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn:hover {
+      background: darkblue;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+  function Card({ title, price, features }) {
+    return `
+      <div class=\"pricing\">
+        <h2 class=\"title\">${title}</h2>
+        <p class=\"price\">${price}</p>
+        <ul class=\"features\">
+          ${features.map(f => `<li>${f}</li>`).join('')}
+        </ul>
+        <button class=\"btn\">Start Trial</button>
+      </div>
+    `;
+  }
+
+  // Example usage
+  document.getElementById('app').innerHTML = Card({
+    title: 'Basic Plan',
+    price: '$9.99 /month',
+    features: ['1 GB Storage', 'Basic Support', 'All Core Features']
+  });
+</script>
+
+</body>
+</html>
